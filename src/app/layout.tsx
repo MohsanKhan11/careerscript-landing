@@ -1,49 +1,39 @@
-import type {Metadata} from 'next'
+import type { Metadata } from 'next'
 import '../styles/globals.css'
 
 export const metadata: Metadata = {
-  title: 'CareerScript — AI That Writes Your Career Story',
+  title: 'CareerScript | AI Resume Intelligence',
   description:
-    'AI-powered career content engine. Transform raw experience into compelling STAR narratives, ATS-optimized resumes, and career stories that get you hired.',
+    'Transform raw work experience into compelling, ATS-optimized STAR narratives. Upload your resume, let AI rewrite your career story, and land more interviews.',
   keywords: [
     'AI resume builder',
-    'career script',
     'STAR methodology',
     'ATS optimization',
     'AI career writer',
     'resume narrative',
-    'career storytelling'
   ],
-  authors: [{name: 'CareerScript'}],
+  authors: [{ name: 'CareerScript' }],
   creator: 'CareerScript',
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: 'https://careerscript.xyz',
     siteName: 'CareerScript',
-    title: 'CareerScript — AI That Writes Your Career Story',
-    description:
-      'Transform raw experience into compelling STAR narratives that get you hired.',
+    title: 'CareerScript | AI Resume Intelligence',
+    description: 'Transform raw experience into compelling STAR narratives that get you hired.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'CareerScript — AI That Writes Your Career Story',
-    description:
-      'Transform raw experience into compelling STAR narratives that get you hired.',
+    title: 'CareerScript | AI Resume Intelligence',
+    description: 'Transform raw experience into compelling STAR narratives that get you hired.',
   },
 }
 
-export default function RootLayout({children}: {children: React.ReactNode}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang='en' suppressHydrationWarning>
-      <head>
-        <meta httpEquiv='X-Content-Type-Options' content='nosniff' />
-      </head>
-      <body
-        className='antialiased min-h-screen bg-background text-foreground'
-        suppressHydrationWarning
-      >
-        <main className='flex-1'>{children}</main>
+    <html lang="en" className="dark" suppressHydrationWarning>
+      <body className="antialiased min-h-screen" suppressHydrationWarning>
+        {children}
       </body>
     </html>
   )

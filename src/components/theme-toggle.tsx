@@ -1,66 +1,40 @@
 'use client'
 
-import {useEffect, useState} from 'react'
-import {Moon, Sun} from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Moon, Sun } from 'lucide-react'
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<'light' | 'dark'>('dark')
+  const [dark, setDark] = useState(true)
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
     setMounted(true)
-    const savedTheme = localStorage.getItem('theme') as 'light' | 'dark' | null
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-    
-    if (savedTheme) {
-      setTheme(savedTheme)
-      document.documentElement.classList.toggle('light', savedTheme === 'light')
-    } else if (!prefersDark) {
-      setTheme('light')
+    const saved = localStorage.getItem('theme')
+    if (saved === 'light') {
+      setDark(false)
+      document.documentElement.classList.remove('dark')
       document.documentElement.classList.add('light')
     }
   }, [])
 
-  const toggleTheme = () => {
-    const newTheme = theme === 'dark' ? 'light' : 'dark'
-    setTheme(newTheme)
-    localStorage.setItem('theme', newTheme)
-    document.documentElement.classList.toggle('light', newTheme === 'light')
+  const toggle = () => {
+    const next = !dark
+    setDark(next)
+    localStorage.setItem('theme', next ? 'dark' : 'light')
+    document.documentElement.classList.toggle('dark', next)
+    document.documentElement.classList.toggle('light', !next)
   }
 
-  if (!mounted) {
-    return <div className='w-12 h-12 rounded-xl bg-card border border-border' />
-  }
+  if (!mounted) return <div className="w-9 h-9" />
 
   return (
     <button
-      onClick={toggleTheme}
-      className='group relative w-12 h-12 rounded-xl bg-card/50 backdrop-blur-xl border border-white/[0.08] hover:border-white/[0.15] hover:bg-card transition-all duration-300 flex items-center justify-center overflow-hidden'
-      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-      data-hover
+      onClick={toggle}
+      className="relative w-9 h-9 rounded-lg flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
+      aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
     >
-      {/* Glow effect */}
-      <div className='absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300'>
-        <div className='absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent' />
-      </div>
-
-      {/* Icons */}
-      <div className='relative'>
-        <Sun 
-          className={`w-5 h-5 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transition-all duration-500 ${
-            theme === 'dark' 
-              ? 'opacity-0 rotate-90 scale-0' 
-              : 'opacity-100 rotate-0 scale-100 text-amber-500'
-          }`} 
-        />
-        <Moon 
-          className={`w-5 h-5 transition-all duration-500 ${
-            theme === 'dark' 
-              ? 'opacity-100 rotate-0 scale-100 text-primary' 
-              : 'opacity-0 -rotate-90 scale-0'
-          }`} 
-        />
-      </div>
+      <Sun className={`h-4 w-4 absolute transition-all ${dark ? 'opacity-0 rotate-90 scale-75' : 'opacity-100 rotate-0 scale-100'}`} />
+      <Moon className={`h-4 w-4 transition-all ${dark ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 -rotate-90 scale-75'}`} />
     </button>
   )
 }
