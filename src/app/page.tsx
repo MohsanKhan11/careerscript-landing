@@ -7,7 +7,6 @@ import {
   Upload, Download, ListChecks, Award, Rocket,
   ChevronRight, BookOpen, Brain, Layers
 } from 'lucide-react'
-import { ThemeToggle } from '../components/theme-toggle'
 import { FadeIn, StaggerContainer, StaggerItem, AnimatedCounter, AnimatedGradientText, motion } from '../components/motion'
 import { SpotlightCard } from '../components/spotlight-card'
 import { PlatformPreview } from '../components/platform-preview'
@@ -18,44 +17,6 @@ import { FAQ } from '../components/faq'
 export default function HomePage() {
   return (
     <div className="min-h-screen">
-
-      {/* Nav */}
-      <motion.nav
-        initial={{ y: -16, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, ease: [0.25, 0.4, 0.25, 1] }}
-        className="fixed top-0 left-0 right-0 z-50 bg-[hsl(var(--background))]/80 backdrop-blur-md border-b border-[hsl(var(--border))]"
-      >
-        <div className="mx-auto max-w-6xl px-6 h-14 flex items-center justify-between">
-          <a href="/" className="flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[hsl(var(--primary))]">
-              <FileText className="h-3.5 w-3.5 text-white" />
-            </div>
-            <span className="text-sm font-semibold tracking-tight">CareerScript</span>
-          </a>
-          <div className="hidden md:flex items-center gap-1">
-            {[
-              { label: 'AI Resume', href: '#resume-ai' },
-              { label: 'Job Board', href: '#jobs' },
-              { label: 'Interview AI', href: '#interview' },
-              { label: 'Pricing', href: '#pricing' },
-            ].map((item) => (
-              <a key={item.label} href={item.href} className="px-3 py-1.5 text-[13px] text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] transition-colors rounded-md hover:bg-[hsl(var(--muted))]/50">
-                {item.label}
-              </a>
-            ))}
-          </div>
-          <div className="flex items-center gap-2">
-            <ThemeToggle />
-            <a href="#" className="hidden sm:inline-flex px-3 py-1.5 text-[13px] text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] transition-colors">
-              Sign in
-            </a>
-            <a href="#" className="btn-primary !text-[13px] !px-4 !py-2">
-              Get started free
-            </a>
-          </div>
-        </div>
-      </motion.nav>
 
       {/* Hero */}
       <section className="pt-28 pb-6 px-6">
@@ -85,7 +46,7 @@ export default function HomePage() {
 
           <FadeIn delay={0.35}>
             <div className="flex flex-wrap items-center justify-center gap-3 mb-5">
-              <a href="#" className="btn-primary group !px-7 !py-3">
+              <a href="/signup" className="btn-primary group !px-7 !py-3">
                 Try for free
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </a>
@@ -207,7 +168,7 @@ export default function HomePage() {
                     </div>
                   ))}
                 </div>
-                <a href="#" className="btn-primary !text-[13px]">
+                <a href="/signup" className="btn-primary !text-[13px]">
                   Build your resume <ArrowRight className="h-3.5 w-3.5" />
                 </a>
               </FadeIn>
@@ -291,7 +252,7 @@ export default function HomePage() {
                     </div>
                   ))}
                 </div>
-                <a href="#" className="btn-primary !text-[13px]">
+                <a href="/signup" className="btn-primary !text-[13px]">
                   Explore jobs <ArrowRight className="h-3.5 w-3.5" />
                 </a>
               </FadeIn>
@@ -326,7 +287,7 @@ export default function HomePage() {
                     </div>
                   ))}
                 </div>
-                <a href="#" className="btn-primary !text-[13px]">
+                <a href="/signup" className="btn-primary !text-[13px]">
                   Start practicing <ArrowRight className="h-3.5 w-3.5" />
                 </a>
               </FadeIn>
@@ -525,7 +486,7 @@ export default function HomePage() {
                         </li>
                       ))}
                     </ul>
-                    <a href="#" className={`${plan.featured ? 'btn-primary' : 'btn-secondary'} !text-[12px]`}>
+                    <a href={plan.name === 'Enterprise' ? '/contact' : '/signup'} className={`${plan.featured ? 'btn-primary' : 'btn-secondary'} !text-[12px]`}>
                       {plan.cta} <ArrowRight className="h-3 w-3" />
                     </a>
                   </div>
@@ -579,7 +540,7 @@ export default function HomePage() {
             </p>
           </FadeIn>
           <FadeIn delay={0.1}>
-            <a href="#" className="btn-primary group !px-7 !py-3.5 !text-[15px]">
+            <a href="/signup" className="btn-primary group !px-7 !py-3.5 !text-[15px]">
               Get started for free
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </a>
@@ -594,48 +555,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-[hsl(var(--border))] py-12 px-6">
-        <div className="mx-auto max-w-5xl">
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-10">
-            <div className="col-span-2 md:col-span-1">
-              <div className="flex items-center gap-2 mb-3">
-                <div className="flex h-6 w-6 items-center justify-center rounded-md bg-[hsl(var(--primary))]">
-                  <FileText className="h-3 w-3 text-white" />
-                </div>
-                <span className="text-[13px] font-semibold">CareerScript</span>
-              </div>
-              <p className="text-[10px] text-[hsl(var(--muted-foreground))] leading-relaxed">
-                AI-powered career intelligence platform.
-              </p>
-            </div>
-            {[
-              { title: 'Platform', items: ['AI Resume Builder', 'Job Board', 'Application Tracker', 'Interview Coach', 'Career Analytics', 'Cover Letter AI'] },
-              { title: 'Resources', items: ['Blog', 'Career Guides', 'Resume Templates', 'Interview Tips', 'Salary Data', 'Success Stories'] },
-              { title: 'Company', items: ['About', 'Careers', 'Press', 'Partners', 'Contact'] },
-              { title: 'Legal', items: ['Privacy Policy', 'Terms of Service', 'Cookie Policy', 'Security', 'GDPR'] },
-            ].map((col) => (
-              <div key={col.title}>
-                <h4 className="text-[10px] font-semibold uppercase tracking-wider mb-3">{col.title}</h4>
-                <div className="space-y-1.5">
-                  {col.items.map((item) => (
-                    <a key={item} href="#" className="block text-[11px] text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] transition-colors">{item}</a>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="border-t border-[hsl(var(--border))] pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-[10px] text-[hsl(var(--muted-foreground))] opacity-50">&copy; {new Date().getFullYear()} CareerScript. All rights reserved.</p>
-            <div className="flex items-center gap-4 text-[10px] text-[hsl(var(--muted-foreground))]">
-              <a href="#" className="hover:text-[hsl(var(--foreground))] transition-colors">Twitter</a>
-              <a href="#" className="hover:text-[hsl(var(--foreground))] transition-colors">LinkedIn</a>
-              <a href="#" className="hover:text-[hsl(var(--foreground))] transition-colors">GitHub</a>
-              <a href="#" className="hover:text-[hsl(var(--foreground))] transition-colors">Discord</a>
-            </div>
-          </div>
-        </div>
-      </footer>
     </div>
   )
 }

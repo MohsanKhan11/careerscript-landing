@@ -1,16 +1,19 @@
 import type { Metadata } from 'next'
 import '../styles/globals.css'
+import { Nav } from '../components/nav'
+import { Footer } from '../components/footer'
 
 export const metadata: Metadata = {
-  title: 'CareerScript | AI Resume Intelligence',
+  title: 'CareerScript | AI Career Intelligence Platform',
   description:
-    'Transform raw work experience into compelling, ATS-optimized STAR narratives. Upload your resume, let AI rewrite your career story, and land more interviews.',
+    'AI-matched jobs, ATS-optimized resumes, application tracking, and mock interviews. Everything you need to land your next role, in one platform.',
   keywords: [
     'AI resume builder',
-    'STAR methodology',
     'ATS optimization',
-    'AI career writer',
-    'resume narrative',
+    'job matching',
+    'interview prep',
+    'career platform',
+    'application tracker',
   ],
   authors: [{ name: 'CareerScript' }],
   creator: 'CareerScript',
@@ -19,13 +22,13 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://careerscript.xyz',
     siteName: 'CareerScript',
-    title: 'CareerScript | AI Resume Intelligence',
-    description: 'Transform raw experience into compelling STAR narratives that get you hired.',
+    title: 'CareerScript | AI Career Intelligence Platform',
+    description: 'AI-matched jobs, ATS-optimized resumes, application tracking, and mock interviews.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'CareerScript | AI Resume Intelligence',
-    description: 'Transform raw experience into compelling STAR narratives that get you hired.',
+    title: 'CareerScript | AI Career Intelligence Platform',
+    description: 'AI-matched jobs, ATS-optimized resumes, application tracking, and mock interviews.',
   },
 }
 
@@ -33,7 +36,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <body className="antialiased min-h-screen" suppressHydrationWarning>
-        {children}
+        <Nav />
+        <main>{children}</main>
+        <Footer />
       </body>
     </html>
   )
