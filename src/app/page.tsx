@@ -19,7 +19,7 @@ export default function HomePage() {
     <div className="min-h-screen">
 
       {/* Hero */}
-      <section className="pt-28 pb-6 px-6">
+      <section className="pt-24 sm:pt-28 pb-6 px-4 sm:px-6">
         <div className="mx-auto max-w-3xl text-center">
           <FadeIn delay={0.1}>
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[hsl(var(--border))] bg-[hsl(var(--card))] px-3 py-1">
@@ -31,7 +31,7 @@ export default function HomePage() {
           </FadeIn>
 
           <FadeIn delay={0.15}>
-            <h1 className="text-4xl sm:text-5xl md:text-[3.5rem] font-extrabold tracking-tight leading-[1.08] mb-4">
+            <h1 className="text-3xl sm:text-5xl md:text-[3.5rem] font-extrabold tracking-tight leading-[1.08] mb-4">
               Stop hunting for jobs.{' '}
               <br className="hidden sm:block" />
               <AnimatedGradientText>Let AI find them for you.</AnimatedGradientText>

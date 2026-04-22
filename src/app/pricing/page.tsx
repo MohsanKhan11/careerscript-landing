@@ -167,8 +167,8 @@ export default function PricingPage() {
             <h2 className="text-xl font-bold text-center mb-8">Compare plans</h2>
           </FadeIn>
           <FadeIn delay={0.05}>
-            <div className="rounded-xl border border-[hsl(var(--border))] overflow-hidden">
-              <table className="w-full">
+            <div className="rounded-xl border border-[hsl(var(--border))] overflow-x-auto">
+              <table className="w-full min-w-[500px]">
                 <thead>
                   <tr className="bg-[hsl(var(--card))]">
                     <th className="text-left text-[11px] font-semibold px-4 py-3">Feature</th>

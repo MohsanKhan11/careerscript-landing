@@ -17,8 +17,8 @@ const tabs = [
 
 function ResumePanel() {
   return (
-    <div className="grid md:grid-cols-2 divide-x divide-[hsl(var(--border))] h-full">
-      <div className="p-5 space-y-3">
+    <div className="grid md:grid-cols-2 md:divide-x divide-y md:divide-y-0 divide-[hsl(var(--border))] h-full">
+      <div className="p-4 sm:p-5 space-y-3">
         <div className="text-[10px] font-semibold text-[hsl(var(--muted-foreground))] uppercase tracking-wider mb-3 flex items-center gap-2">
           <div className="w-1.5 h-1.5 rounded-full bg-orange-400" /> Original
         </div>
@@ -28,7 +28,7 @@ function ResumePanel() {
           </div>
         ))}
       </div>
-      <div className="p-5 space-y-3">
+      <div className="p-4 sm:p-5 space-y-3">
         <div className="text-[10px] font-semibold text-emerald-500 uppercase tracking-wider mb-3 flex items-center gap-2">
           <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> AI Enhanced
           <span className="ml-auto text-[9px] font-semibold bg-emerald-500/10 text-emerald-500 px-1.5 py-0.5 rounded">ATS 96/100</span>
@@ -193,7 +193,7 @@ export function PlatformPreview() {
       </div>
 
       {/* Tab bar */}
-      <div className="flex border-b border-[hsl(var(--border))] bg-[hsl(var(--card))] px-4">
+      <div className="flex overflow-x-auto border-b border-[hsl(var(--border))] bg-[hsl(var(--card))] px-2 sm:px-4 scrollbar-none">
         {tabs.map((tab) => {
           const Icon = tab.icon
           const isActive = active === tab.id
@@ -201,12 +201,13 @@ export function PlatformPreview() {
             <button
               key={tab.id}
               onClick={() => setActive(tab.id)}
-              className={`relative flex items-center gap-1.5 px-4 py-2.5 text-[11px] font-medium transition-colors ${
+              className={`relative flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-2.5 text-[10px] sm:text-[11px] font-medium transition-colors whitespace-nowrap shrink-0 ${
                 isActive ? 'text-[hsl(var(--foreground))]' : 'text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))]'
               }`}
             >
               <Icon className="w-3 h-3" />
-              {tab.label}
+              <span className="hidden xs:inline">{tab.label}</span>
+              <span className="xs:hidden">{tab.label.split(' ')[0]}</span>
               {isActive && (
                 <motion.div
                   layoutId="tab-indicator"

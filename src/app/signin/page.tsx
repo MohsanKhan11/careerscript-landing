@@ -8,9 +8,9 @@ export default function SignInPage() {
   const [showPassword, setShowPassword] = useState(false)
 
   return (
-    <div className="pt-14 min-h-screen flex">
+    <div className="pt-14 min-h-screen flex flex-col lg:flex-row">
       {/* Left: Form */}
-      <div className="flex-1 flex items-center justify-center px-6 py-16">
+      <div className="flex-1 flex items-center justify-center px-4 sm:px-6 py-10 sm:py-16">
         <FadeIn>
           <div className="w-full max-w-sm">
             <div className="mb-8">

@@ -49,10 +49,10 @@ const footerLinks = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-[hsl(var(--border))] py-12 px-6">
+    <footer className="border-t border-[hsl(var(--border))] py-10 sm:py-12 px-4 sm:px-6">
       <div className="mx-auto max-w-5xl">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-10">
-          <div className="col-span-2 md:col-span-1">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 sm:gap-8 mb-10">
+          <div className="col-span-2 sm:col-span-3 md:col-span-1">
             <a href="/" className="flex items-center gap-2 mb-3">
               <div className="flex h-6 w-6 items-center justify-center rounded-md bg-[hsl(var(--primary))]">
                 <FileText className="h-3 w-3 text-white" />
